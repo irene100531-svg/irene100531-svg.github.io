@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>動漫歌曲猜猜看</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="app">
+    <section id="home-screen" class="screen">
+      <div class="cover">
+        <h1>動漫歌曲猜猜看</h1>
+        <p>聽聽看，猜猜是哪一部動漫！</p>
+      </div>
+      <h2 class="choose-title">選擇遊戲難度</h2>
+      <div class="difficulty-list">
+        <button class="difficulty-btn" data-level="easy">簡單</button>
+        <button class="difficulty-btn" data-level="normal">普通</button>
+        <button class="difficulty-btn" data-level="hard">困難</button>
+      </div>
+    </section>
+
+    <section id="game-screen" class="screen hidden">
+      <button id="back-btn" class="back-btn">← 回首頁</button>
+      <p id="level-label" class="level-label"></p>
+      <h1>這首歌是哪部動漫的？</h1>
+      <div class="question-card">
+        <p id="question-number">第 1 題</p>
+        <div class="music-icon" aria-hidden="true">♫</div>
+        <button id="play-btn" class="play-btn" type="button">▶ 播放歌曲（只能播放一次）</button>
+        <audio id="song-audio" preload="auto"></audio>
+        <p id="audio-hint" class="hint">歌曲播放後，倒數計時會開始。</p>
+      </div>
+      <div class="timer-area">
+        <span>剩餘時間</span>
+        <strong id="timer">60</strong>
+        <span>秒</span>
+      </div>
+      <form id="answer-form">
+        <label for="answer-input">你的答案</label>
+        <input id="answer-input" type="text" placeholder="輸入動漫名稱" autocomplete="off" required>
+        <button type="submit" class="submit-btn">送出答案</button>
+      </form>
+      <p id="feedback" class="feedback" aria-live="polite"></p>
+      <button id="next-btn" class="next-btn hidden">下一題</button>
+    </section>
+  </main>
+  <script src="js/script.js"></script>
+</body>
+</html>
