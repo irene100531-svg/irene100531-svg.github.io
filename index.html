@@ -1,51 +1,91 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>動漫歌曲猜猜看</title>
-  <link rel="stylesheet" href="css/style.css">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f4f3fa"><title>動漫圖片猜猜看</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:18px;background:linear-gradient(135deg,#f4f3fa,#e9edff);font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;color:#25243a}button{font:inherit;cursor:pointer}button:disabled{cursor:not-allowed;opacity:.6}.app{width:min(100%,760px);padding:30px clamp(16px,4vw,40px);background:white;border:1px solid #e6e4f0;border-radius:26px;box-shadow:0 18px 55px #35315b18;text-align:center}.hidden{display:none!important}.cover{padding:38px 16px;border-radius:22px;color:white;background:linear-gradient(135deg,#6556c8,#8e7ee9 55%,#b49bf1)}.cover h1{font-size:clamp(32px,6vw,48px);margin:8px}.cover p{margin:8px 0}.eyebrow{letter-spacing:3px;font-size:12px;font-weight:800;opacity:.8}h2{margin:28px 0 18px}.levels{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}.level,.again,.next{border:0;border-radius:14px;padding:14px 25px;background:#6556c8;color:white;font-weight:700}.level{font-size:18px}.level small{display:block;font-size:12px;font-weight:400}.sub{color:#77758c;font-size:14px;margin-top:20px}.top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;color:#66647b}.back{border:1px solid #dcd9ec;background:white;border-radius:9px;padding:8px 12px}.question{font-size:26px;margin:20px 0 14px}.imagebox{height:300px;width:min(100%,520px);margin:auto;background:#f0eff7;border:1px solid #e3e0ef;border-radius:18px;display:grid;place-items:center;overflow:hidden}.imagebox img{width:100%;height:100%;object-fit:contain}.hint{color:#77758c}.timer{font-size:30px;font-weight:800;margin:8px}.track{height:8px;width:min(100%,520px);margin:0 auto 18px;background:#eeedf5;border-radius:9px;overflow:hidden}.bar{height:100%;background:linear-gradient(90deg,#7b6de0,#b19df1);width:100%}.choices{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;max-width:600px;margin:auto}.choice{min-height:54px;padding:12px;border:1px solid #dedbed;border-radius:12px;background:white;color:#38354f}.choice.correct{background:#e5f7ed;border-color:#4aa875}.choice.wrong{background:#fff0f0;border-color:#df7777}.feedback{min-height:26px;font-weight:700}.result{padding:48px 0}.result h1{font-size:36px}.score{font-size:40px;font-weight:800;color:#6556c8}.again{font-size:17px}@media(max-width:520px){.app{padding:20px 14px}.imagebox{height:240px}.choices{grid-template-columns:1fr}.top{font-size:12px}.cover{padding:28px 12px}}
+</style>
 </head>
-<body>
-  <main class="app">
-    <section id="home-screen" class="screen">
-      <div class="cover">
-        <h1>動漫歌曲猜猜看</h1>
-        <p>聽聽看，猜猜是哪一部動漫！</p>
-      </div>
-      <h2 class="choose-title">選擇遊戲難度</h2>
-      <div class="difficulty-list">
-        <button class="difficulty-btn" data-level="easy">簡單</button>
-        <button class="difficulty-btn" data-level="normal">普通</button>
-        <button class="difficulty-btn" data-level="hard">困難</button>
-      </div>
-    </section>
-
-    <section id="game-screen" class="screen hidden">
-      <button id="back-btn" class="back-btn">← 回首頁</button>
-      <p id="level-label" class="level-label"></p>
-      <h1>這首歌是哪部動漫的？</h1>
-      <div class="question-card">
-        <p id="question-number">第 1 題</p>
-        <div class="music-icon" aria-hidden="true">♫</div>
-        <button id="play-btn" class="play-btn" type="button">▶ 播放歌曲（只能播放一次）</button>
-        <audio id="song-audio" preload="auto"></audio>
-        <p id="audio-hint" class="hint">歌曲播放後，倒數計時會開始。</p>
-      </div>
-      <div class="timer-area">
-        <span>剩餘時間</span>
-        <strong id="timer">60</strong>
-        <span>秒</span>
-      </div>
-      <form id="answer-form">
-        <label for="answer-input">你的答案</label>
-        <input id="answer-input" type="text" placeholder="輸入動漫名稱" autocomplete="off" required>
-        <button type="submit" class="submit-btn">送出答案</button>
-      </form>
-      <p id="feedback" class="feedback" aria-live="polite"></p>
-      <button id="next-btn" class="next-btn hidden">下一題</button>
-    </section>
-  </main>
-  <script src="js/script.js"></script>
-</body>
-</html>
+<body><main class="app">
+<section id="home"><div class="cover"><p class="eyebrow">ANIME IMAGE QUIZ</p><h1>動漫圖片猜猜看</h1><p>看圖片，猜猜這是哪一部動漫！</p></div><h2>選擇遊戲難度</h2><div class="levels"><button class="level" data-level="easy">簡單<small>60 秒</small></button><button class="level" data-level="normal">普通<small>30 秒</small></button><button class="level" data-level="hard">困難<small>10 秒</small></button></div><p class="sub">每種難度 20 題・每題四選一</p></section>
+<section id="game" class="hidden"><div class="top"><button class="back" id="back">← 回首頁</button><span id="progress"></span><strong id="score">得分：0</strong></div><p id="levelName"></p><h2 class="question">這張圖片是哪部動漫？</h2><div class="imagebox"><p id="loading">正在載入動漫圖片…</p><img id="pic" class="hidden" alt="動漫圖片題目"><p id="error" class="hidden">圖片暫時載入失敗，仍可作答。</p></div><p class="hint">選出正確的動漫名稱</p><div>剩餘時間 <strong class="timer" id="timer">60</strong> 秒</div><div class="track"><div class="bar" id="bar"></div></div><div class="choices" id="choices"></div><p class="feedback" id="feedback"></p><button class="next hidden" id="next">下一題</button></section>
+<section id="result" class="hidden result"><p class="eyebrow">YOUR RESULT</p><h1>挑戰完成！</h1><p class="score" id="final"></p><p id="comment"></p><button class="again" id="again">再玩一次</button></section>
+</main>
+<script>
+const seconds={easy:60,normal:30,hard:10},labels={easy:"簡單",normal:"普通",hard:"困難"};
+const rows=`
+easy|肌肉魔法使-MASHLE- 神覺者候補選拔試驗篇|Mashle: Magic and Muscles
+easy|膽大黨|Dandadan
+easy|鹿乃子乃子乃子虎視眈眈|My Deer Friend Nokotan
+easy|我獨自升級|Solo Leveling
+easy|葬送的芙莉蓮|Frieren: Beyond Journey's End
+easy|【我推的孩子】第二季|Oshi no Ko
+easy|怪獸8號|Kaiju No. 8
+easy|鬼滅之刃 柱訓練篇|Demon Slayer: Kimetsu no Yaiba Hashira Training Arc
+easy|青之箱|Blue Box
+easy|亂馬½|Ranma 1/2
+easy|WITCH WATCH|Witch Watch
+easy|藥師少女的獨語 第二季|The Apothecary Diaries
+easy|WIND BREAKER—防風少年— 第二季|Wind Breaker
+easy|我的英雄學院 Vigilantes|My Hero Academia: Vigilantes
+easy|搖滾樂是淑女的嗜好|Rock Is a Lady's Modesty
+easy|我獨自升級 第二季|Solo Leveling Season 2
+easy|BanG Dream! Ave Mujica|BanG Dream! Ave Mujica
+easy|金牌得主|Medalist
+easy|葬送的芙莉蓮 第二季|Frieren: Beyond Journey's End Season 2
+easy|徹夜之歌 第二季|Call of the Night Season 2
+normal|BLEACH 千年血戰篇-相剋譚-|Bleach: Thousand-Year Blood War - The Conflict
+normal|藥師少女的獨語|The Apothecary Diaries
+normal|WIND BREAKER—防風少年—|Wind Breaker
+normal|約會大作戰V|Date A Live V
+normal|敗北女角太多了！|Makeine: Too Many Losing Heroines!
+normal|Re:從零開始的異世界生活 第三季|Re:Zero Season 3
+normal|逃走中 THE GREAT MISSION|Run for the Money
+normal|香格里拉・開拓異境～糞作獵手挑戰神作～|Shangri-La Frontier
+normal|香格里拉・開拓異境 第二季|Shangri-La Frontier Season 2
+normal|Orb：關於地球的運動|Orb: On the Movements of the Earth
+normal|To Be Hero X|To Be Hero X
+normal|紫雲寺家的孩子們|The Shiunji Family Children
+normal|九龍大眾浪漫|Kowloon Generic Romance
+normal|黑執事 -綠之魔女篇-|Black Butler: Emerald Witch Arc
+normal|炎炎消防隊 參之章|Fire Force Season 3
+normal|賽馬娘 灰姑娘|Uma Musume Cinderella Gray
+normal|藥師少女的獨語 第二季|The Apothecary Diaries
+normal|徹夜之歌 第二季|Call of the Night Season 2
+normal|魔法帽的工作室|Witch Hat Atelier
+normal|春夏秋冬代行者 春之舞|Shunkashuutou Daikousha: Haru no Mai
+hard|葬送的芙莉蓮|Frieren: Beyond Journey's End
+hard|鬼滅之刃 柱訓練篇|Demon Slayer: Kimetsu no Yaiba Hashira Training Arc
+hard|我獨自升級|Solo Leveling
+hard|約會大作戰V|Date A Live V
+hard|青之箱|Blue Box
+hard|Re:從零開始的異世界生活 第三季|Re:Zero Season 3
+hard|WIND BREAKER—防風少年—|Wind Breaker
+hard|不時輕聲地以俄語遮羞的鄰座艾莉同學|Alya Sometimes Hides Her Feelings in Russian
+hard|膽大黨|Dandadan
+hard|藥師少女的獨語|The Apothecary Diaries
+hard|我獨自升級 第二季|Solo Leveling Season 2
+hard|藥師少女的獨語 第二季|The Apothecary Diaries
+hard|青春之箱|Blue Box
+hard|BanG Dream! Ave Mujica|BanG Dream! Ave Mujica
+hard|光逝去的夏天|The Summer Hikaru Died
+hard|我的英雄學院 FINAL SEASON|My Hero Academia Final Season
+hard|GACHIAKUTA|Gachiakuta
+hard|戀上換裝娃娃 第二季|My Dress-Up Darling Season 2
+hard|BLEACH 千年血戰篇-禍進譚-|Bleach: Thousand-Year Blood War
+hard|THE WORLD IS DANCING|The World Is Dancing
+`.trim().split("\n").map((line,i)=>{const [level,anime,searchTitle]=line.split("|");return{id:i,level,anime,searchTitle}});
+const $=id=>document.getElementById(id);let level="easy",questions=[],index=0,score=0,time=0,timer=null,answered=false,requestNo=0;
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function show(id){["home","game","result"].forEach(x=>$(x).classList.toggle("hidden",x!==id))}
+function stop(){if(timer){clearInterval(timer);timer=null}}
+function optionsFor(q){let pool=level==="easy"?["肌肉魔法使-MASHLE- 神覺者候補選拔試驗篇","膽大黨","鹿乃子乃子乃子虎視眈眈","我獨自升級"]:level==="normal"?["BLEACH 千年血戰篇-相剋譚-","藥師少女的獨語","WIND BREAKER—防風少年—","約會大作戰V"]:["葬送的芙莉蓮","鬼滅之刃 柱訓練篇","我獨自升級","約會大作戰V"];return shuffle([...new Set([q.anime,...pool])]).slice(0,4)}
+function start(l){level=l;questions=shuffle(rows.filter(q=>q.level===l));index=0;score=0;show("game");$("levelName").textContent="目前難度："+labels[l];render()}
+function render(){stop();answered=false;time=seconds[level];let q=questions[index];$("progress").textContent=`第 ${index+1} / 20 題`;$("score").textContent="得分："+score;$("timer").textContent=time;$("bar").style.width="100%";$("feedback").textContent="";$("next").classList.add("hidden");$("loading").classList.remove("hidden");$("error").classList.add("hidden");$("pic").classList.add("hidden");$("pic").removeAttribute("src");$("choices").innerHTML="";optionsFor(q).forEach(opt=>{let b=document.createElement("button");b.className="choice";b.textContent=opt;b.onclick=()=>answer(opt,b);$("choices").appendChild(b)});loadImage(q)}
+async function loadImage(q){let id=++requestNo;try{let r=await fetch("https://api.jikan.moe/v4/anime?q="+encodeURIComponent(q.searchTitle)+"&limit=5&sfw=true");if(!r.ok)throw Error();let d=await r.json();if(id!==requestNo)return;let hit=d.data?.[0],url=hit?.images?.webp?.large_image_url||hit?.images?.jpg?.large_image_url;if(!url)throw Error();$("pic").onload=()=>{if(id!==requestNo)return;$("loading").classList.add("hidden");$("pic").classList.remove("hidden");startTimer()};$("pic").onerror=()=>{if(id!==requestNo)return;$("loading").classList.add("hidden");$("error").classList.remove("hidden");startTimer()};$("pic").src=url}catch(e){if(id!==requestNo)return;$("loading").classList.add("hidden");$("error").classList.remove("hidden");startTimer()}}
+function startTimer(){stop();$("timer").textContent=time;timer=setInterval(()=>{time--;$("timer").textContent=time;$("bar").style.width=Math.max(0,time/seconds[level]*100)+"%";if(time<=0)answer(null,null,true)},1000)}
+function answer(choice,button,timeout=false){if(answered)return;answered=true;stop();let q=questions[index];document.querySelectorAll(".choice").forEach(b=>{b.disabled=true;if(b.textContent===q.anime)b.classList.add("correct")});if(choice===q.anime){score++;$("feedback").textContent="答對了！+1 分"}else{if(button)button.classList.add("wrong");$("feedback").textContent=(timeout?"時間到！":"答錯了，")+"正確答案："+q.anime}$("score").textContent="得分："+score;$("next").textContent=index===19?"查看結果":"下一題";$("next").classList.remove("hidden")}
+function finish(){stop();show("result");$("final").textContent=score+" / 20 分";$("comment").textContent=score===20?"看來你很宅！":score>=10?"還不錯唷！":"再加油！"}
+document.querySelectorAll(".level").forEach(b=>b.onclick=()=>start(b.dataset.level));$("back").onclick=()=>{stop();requestNo++;show("home")};$("next").onclick=()=>{if(index<19){index++;render()}else finish()};$("again").onclick=()=>show("home");
+</script></body></html>
