@@ -1,42 +1,51 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>動漫歌曲猜猜看</title><link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>動漫歌曲猜猜看</title>
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<main class="wrap">
-  <header><div class="eyebrow">ANIME MUSIC QUIZ</div><h1>動漫歌曲猜猜看</h1><p>聽歌曲，選出它是哪部動畫的主題曲！</p></header>
-  <section id="home" class="panel">
-    <h2>選擇難度</h2>
-    <div class="levels">
-      <button class="level" data-level="easy"><b>簡單</b><span>每題 60 秒</span></button>
-      <button class="level" data-level="normal"><b>普通</b><span>每題 30 秒</span></button>
-      <button class="level" data-level="hard"><b>困難</b><span>每題 10 秒</span></button>
-    </div>
-    <p class="hint">每種難度 20 題。每局題目順序隨機，同一局不重複；答對 1 分。</p>
-  </section>
-  <section id="game" class="panel hidden">
-    <div class="game-top"><span id="progress">第 1 / 20 題</span><span id="score">得分：0</span></div>
-    <div class="timer-line"><div id="timerbar"></div></div>
-    <div class="timer" id="timer">尚未開始</div>
-    <h2>這首歌是哪部動畫的主題曲？</h2>
-    <div class="songmeta"><span id="songyear"></span><span id="songtitle"></span></div>
-    <div id="playerbox" class="playerbox">
-      <p id="playernote">按下播放後開始倒數。每題只能播放一次。</p>
-      <div id="player"></div>
-      <button id="play" class="primary">▶ 播放一次並開始計時</button>
-    </div>
-    <div id="choices" class="choices"></div>
-    <p id="feedback" class="feedback" aria-live="polite"></p>
-    <button id="next" class="primary hidden">下一題</button>
-  </section>
-  <section id="result" class="panel hidden">
-    <h2>本局結果</h2><div class="bigscore" id="finalscore"></div><p id="comment"></p>
-    <button id="again" class="primary">回到難度選擇</button>
-  </section>
-  <footer>歌曲資訊依公開動畫主題曲資料整理。YouTube 播放由官方平台提供；部分影片可能因地區或上架者設定而無法嵌入。</footer>
-</main>
-<script src="https://www.youtube.com/iframe_api"></script>
-<script src="app.js"></script>
-</body></html>
+  <main class="app">
+    <section id="home-screen" class="screen">
+      <div class="cover">
+        <h1>動漫歌曲猜猜看</h1>
+        <p>聽聽看，猜猜是哪一部動漫！</p>
+      </div>
+      <h2 class="choose-title">選擇遊戲難度</h2>
+      <div class="difficulty-list">
+        <button class="difficulty-btn" data-level="easy">簡單</button>
+        <button class="difficulty-btn" data-level="normal">普通</button>
+        <button class="difficulty-btn" data-level="hard">困難</button>
+      </div>
+    </section>
+
+    <section id="game-screen" class="screen hidden">
+      <button id="back-btn" class="back-btn">← 回首頁</button>
+      <p id="level-label" class="level-label"></p>
+      <h1>這首歌是哪部動漫的？</h1>
+      <div class="question-card">
+        <p id="question-number">第 1 題</p>
+        <div class="music-icon" aria-hidden="true">♫</div>
+        <button id="play-btn" class="play-btn" type="button">▶ 播放歌曲（只能播放一次）</button>
+        <audio id="song-audio" preload="auto"></audio>
+        <p id="audio-hint" class="hint">歌曲播放後，倒數計時會開始。</p>
+      </div>
+      <div class="timer-area">
+        <span>剩餘時間</span>
+        <strong id="timer">60</strong>
+        <span>秒</span>
+      </div>
+      <form id="answer-form">
+        <label for="answer-input">你的答案</label>
+        <input id="answer-input" type="text" placeholder="輸入動漫名稱" autocomplete="off" required>
+        <button type="submit" class="submit-btn">送出答案</button>
+      </form>
+      <p id="feedback" class="feedback" aria-live="polite"></p>
+      <button id="next-btn" class="next-btn hidden">下一題</button>
+    </section>
+  </main>
+  <script src="js/script.js"></script>
+</body>
+</html>
